@@ -1,0 +1,697 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <title>Stockwise — Independent Stock Counts &amp; POS Software</title>
+  <meta name="description" content="Stockwise provides independent physical stock counts, POS verification, barcode creation, inventory analysis and custom retail software." />
+
+  <!-- Google Fonts: Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- Tailwind CSS v3 -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Tailwind Configuration -->
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif']
+          },
+          colors: {
+            brand: {
+              50: '#eefbf5',
+              100: '#d5f5e5',
+              500: '#10b981',
+              600: '#059669',
+              700: '#047857',
+              900: '#064e3b'
+            }
+          }
+        }
+      }
+    };
+  </script>
+
+  <!-- Alpine.js v3 -->
+  <script
+    defer
+    src="https://cdn.jsdelivr.net/npm/alpinejs@3.14.9/dist/cdn.min.js">
+  </script>
+
+  <!-- Lucide Icons -->
+  <script
+    defer
+    src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js">
+  </script>
+
+  <style>
+    [x-cloak] {
+      display: none !important;
+    }
+  </style>
+</head>
+
+<body class="bg-slate-950 text-slate-100 font-sans antialiased selection:bg-brand-500/30 selection:text-brand-100"
+      x-data="stockwiseApp()"
+      x-init="$nextTick(() => window.lucide && lucide.createIcons())">
+
+  <!-- Navbar -->
+  <header class="sticky top-0 z-40 border-b border-slate-800/80 bg-slate-950/85 backdrop-blur-md">
+    <div class="mx-auto flex max-w-6xl items-center justify-between px-4 py-4 sm:px-6">
+      <a href="#" class="flex items-center gap-2.5 text-lg font-extrabold tracking-tight text-white">
+        <span class="flex h-9 w-9 items-center justify-center rounded-lg bg-brand-600 text-white shadow-lg shadow-brand-600/20">
+          <i data-lucide="scan-barcode" class="h-5 w-5"></i>
+        </span>
+        <span>Stock<span class="text-brand-500">wise</span></span>
+      </a>
+
+      <nav class="hidden items-center gap-7 text-sm font-medium text-slate-300 md:flex">
+        <a href="#services" class="transition hover:text-white">Services</a>
+        <a href="#matcher" class="transition hover:text-white">Accuracy Picker</a>
+        <a href="#pos" class="transition hover:text-white">POS Software</a>
+        <a href="#quote" class="transition hover:text-white">Request Count</a>
+      </nav>
+
+      <div class="flex items-center gap-3">
+        <a href="#quote"
+           class="rounded-lg bg-brand-600 px-4 py-2 text-sm font-semibold text-white transition hover:bg-brand-500">
+          Book a Count
+        </a>
+        <button type="button"
+                @click="mobileMenu = !mobileMenu"
+                class="rounded-lg border border-slate-800 p-2 text-slate-300 md:hidden"
+                aria-label="Toggle menu">
+          <i data-lucide="menu" class="h-5 w-5"></i>
+        </button>
+      </div>
+    </div>
+
+    <div x-show="mobileMenu" x-cloak class="border-t border-slate-800 bg-slate-900 px-4 py-4 md:hidden">
+      <div class="flex flex-col gap-3 text-sm font-medium text-slate-200">
+        <a @click="mobileMenu = false" href="#services">Services</a>
+        <a @click="mobileMenu = false" href="#matcher">Accuracy Picker</a>
+        <a @click="mobileMenu = false" href="#pos">POS Software</a>
+        <a @click="mobileMenu = false" href="#quote">Request Count</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <section class="relative overflow-hidden border-b border-slate-800/80">
+    <div class="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_top_right,rgba(16,185,129,0.14),transparent_45%)]"></div>
+    <div class="mx-auto grid max-w-6xl gap-12 px-4 py-20 sm:px-6 lg:grid-cols-12 lg:items-center lg:py-24">
+      <div class="lg:col-span-7">
+        <span class="inline-flex items-center gap-2 rounded-full border border-brand-500/30 bg-brand-500/10 px-3 py-1 text-xs font-semibold text-brand-100">
+          <i data-lucide="shield-check" class="h-3.5 w-3.5 text-brand-500"></i>
+          Independent POS Stock Verification
+        </span>
+        <h1 class="mt-5 text-4xl font-extrabold tracking-tight text-white sm:text-5xl">
+          Verify what your POS system says is on the shelf.
+        </h1>
+        <p class="mt-5 max-w-2xl text-base leading-relaxed text-slate-300 sm:text-lg">
+          Depending on how much accuracy you need, pick from regular scheduled counts to a one-time count event. We arrange physical stock, create barcodes, build custom software when existing tools do not fit, and provide POS software for easy analysis.
+        </p>
+        <div class="mt-8 flex flex-wrap gap-3">
+          <a href="#quote"
+             class="inline-flex items-center gap-2 rounded-lg bg-brand-600 px-5 py-3 text-sm font-semibold text-white shadow-lg shadow-brand-600/20 transition hover:bg-brand-500">
+            Schedule a Stock Count
+            <i data-lucide="arrow-right" class="h-4 w-4"></i>
+          </a>
+          <a href="#services"
+             class="inline-flex items-center gap-2 rounded-lg border border-slate-700 bg-slate-900 px-5 py-3 text-sm font-semibold text-slate-200 transition hover:border-slate-600 hover:text-white">
+            Compare Services
+          </a>
+        </div>
+      </div>
+
+      <!-- Sample Variance Preview -->
+      <div class="lg:col-span-5">
+        <div class="rounded-2xl border border-slate-800 bg-slate-900/90 p-5 shadow-2xl">
+          <div class="flex items-center justify-between border-b border-slate-800 pb-3">
+            <div>
+              <p class="text-xs font-medium uppercase tracking-wider text-slate-400">POS vs Physical Audit</p>
+              <p class="text-sm font-semibold text-white">Friday Zone Check — Sample</p>
+            </div>
+            <span class="rounded-md bg-brand-500/15 px-2.5 py-1 text-xs font-semibold text-brand-100">Verified</span>
+          </div>
+
+          <div class="mt-4 overflow-x-auto">
+            <table class="w-full text-left text-xs">
+              <thead class="text-slate-400">
+                <tr class="border-b border-slate-800">
+                  <th class="pb-2 font-medium">SKU</th>
+                  <th class="pb-2 text-right font-medium">POS</th>
+                  <th class="pb-2 text-right font-medium">Count</th>
+                  <th class="pb-2 text-right font-medium">Diff (ZAR)</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-slate-800/70 text-slate-200">
+                <tr>
+                  <td class="py-2.5 font-mono text-slate-300">SKU-104</td>
+                  <td class="py-2.5 text-right">50</td>
+                  <td class="py-2.5 text-right">46</td>
+                  <td class="py-2.5 text-right font-semibold text-rose-400">-R340.00</td>
+                </tr>
+                <tr>
+                  <td class="py-2.5 font-mono text-slate-300">SKU-219</td>
+                  <td class="py-2.5 text-right">20</td>
+                  <td class="py-2.5 text-right">22</td>
+                  <td class="py-2.5 text-right font-semibold text-brand-500">+R300.00</td>
+                </tr>
+                <tr>
+                  <td class="py-2.5 font-mono text-slate-300">SKU-308</td>
+                  <td class="py-2.5 text-right">120</td>
+                  <td class="py-2.5 text-right">120</td>
+                  <td class="py-2.5 text-right font-medium text-slate-400">R0.00</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="mt-4 text-xs text-slate-400">
+            Returned as clean CSV/Excel import files and ready for Stockwise POS review.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Services -->
+  <section id="services" class="mx-auto max-w-6xl px-4 py-20 sm:px-6">
+    <div class="max-w-2xl">
+      <h2 class="text-3xl font-bold tracking-tight text-white">Stock Count Services</h2>
+      <p class="mt-3 text-slate-300">
+        Choose the cadence that matches your shrinkage risk, shelf turnover, and reporting schedule.
+      </p>
+    </div>
+
+    <div class="mt-10 grid gap-6 md:grid-cols-3">
+      <template x-for="service in services" :key="service.id">
+        <div :class="selectedService === service.id ? 'border-brand-500 ring-1 ring-brand-500/40' : 'border-slate-800 hover:border-slate-700'"
+             class="flex flex-col rounded-2xl border bg-slate-900/70 p-6 transition">
+          <div class="flex items-center justify-between">
+            <span class="flex h-10 w-10 items-center justify-center rounded-xl bg-brand-500/10 text-brand-500">
+              <i :data-lucide="service.icon" class="h-5 w-5"></i>
+            </span>
+            <span class="rounded-full bg-slate-800 px-3 py-1 text-xs font-medium text-slate-300" x-text="service.cadence"></span>
+          </div>
+
+          <h3 class="mt-5 text-xl font-bold text-white" x-text="service.title"></h3>
+          <p class="mt-2 text-sm leading-relaxed text-slate-300" x-text="service.description"></p>
+
+          <ul class="mt-5 space-y-2.5 text-sm text-slate-300">
+            <template x-for="item in service.features" :key="item">
+              <li class="flex items-start gap-2.5">
+                <i data-lucide="check" class="mt-0.5 h-4 w-4 shrink-0 text-brand-500"></i>
+                <span x-text="item"></span>
+              </li>
+            </template>
+          </ul>
+
+          <button type="button"
+                  @click="chooseService(service.id)"
+                                    class="mt-7 w-full rounded-lg border border-slate-700 bg-slate-800/80 px-4 py-2.5 text-sm font-semibold text-white transition hover:border-brand-500 hover:bg-brand-600">
+            Select <span x-text="service.shortName"></span>
+          </button>
+        </div>
+      </template>
+    </div>
+  </section>
+
+  <!-- Interactive Accuracy Picker -->
+  <section id="matcher" class="border-y border-slate-800/80 bg-slate-900/40 py-16">
+    <div class="mx-auto max-w-6xl px-4 sm:px-6">
+      <div class="grid gap-8 lg:grid-cols-12 lg:items-center">
+        <div class="lg:col-span-7">
+          <h2 class="text-2xl font-bold tracking-tight text-white sm:text-3xl">Match your accuracy level</h2>
+          <p class="mt-2 text-sm text-slate-300 sm:text-base">
+            Slide between a single audit snapshot and continuous weekly verification to see the right Stockwise plan.
+          </p>
+
+          <div class="mt-6">
+            <input type="range"
+                   min="1"
+                   max="3"
+                   step="1"
+                   x-model.number="accuracyLevel"
+                   aria-label="Accuracy level"
+                   class="h-2 w-full cursor-pointer appearance-none rounded-lg bg-slate-800 accent-brand-500" />
+            <div class="mt-2.5 flex justify-between text-xs font-medium text-slate-400">
+              <span>1 — Once-off snapshot</span>
+              <span>2 — Weekly + monthly</span>
+              <span>3 — Tight weekly control</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="lg:col-span-5">
+          <div class="rounded-2xl border border-slate-800 bg-slate-950/90 p-6">
+            <p class="text-xs font-semibold uppercase tracking-wider text-brand-500">Recommended Option</p>
+            <h3 class="mt-1.5 text-xl font-bold text-white" x-text="recommendedService.title"></h3>
+            <p class="mt-2 text-sm text-slate-300" x-text="recommendedService.summary"></p>
+            <button type="button"
+                    @click="chooseService(recommendedService.id)"
+                    class="mt-4 inline-flex items-center gap-2 text-sm font-semibold text-brand-500 transition hover:text-brand-100">
+              Use this plan in quote form
+              <i data-lucide="arrow-right" class="h-4 w-4"></i>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- POS Software & Setup -->
+  <section id="pos" class="mx-auto max-w-6xl px-4 py-20 sm:px-6">
+    <div class="grid gap-12 lg:grid-cols-12 lg:items-center">
+      <div class="lg:col-span-5">
+        <p class="text-xs font-semibold uppercase tracking-wider text-brand-500">POS &amp; Analysis</p>
+        <h2 class="mt-2 text-3xl font-bold tracking-tight text-white">POS software built for clear count analysis</h2>
+        <p class="mt-4 text-sm leading-relaxed text-slate-300 sm:text-base">
+          Alongside physical counts, Stockwise provides POS software so you can compare expected shelf quantities against every completed audit without juggling disconnected spreadsheets.
+        </p>
+      </div>
+
+      <div class="grid gap-4 sm:grid-cols-2 lg:col-span-7">
+        <div class="rounded-2xl border border-slate-800 bg-slate-900/70 p-5">
+          <i data-lucide="boxes" class="h-5 w-5 text-brand-500"></i>
+          <h3 class="mt-3 text-base font-bold text-white">Physical arrangement</h3>
+          <p class="mt-1.5 text-sm text-slate-300">Clean shelf and storeroom zoning before counting begins.</p>
+        </div>
+
+        <div class="rounded-2xl border border-slate-800 bg-slate-900/70 p-5">
+          <i data-lucide="barcode" class="h-5 w-5 text-brand-500"></i>
+          <h3 class="mt-3 text-base font-bold text-white">Barcode creation</h3>
+          <p class="mt-1.5 text-sm text-slate-300">Labels generated for unbarcoded or repacked retail stock.</p>
+        </div>
+
+        <div class="rounded-2xl border border-slate-800 bg-slate-900/70 p-5">
+          <i data-lucide="code-2" class="h-5 w-5 text-brand-500"></i>
+          <h3 class="mt-3 text-base font-bold text-white">Custom software</h3>
+          <p class="mt-1.5 text-sm text-slate-300">Tailored count workflows when existing tools do not fit.</p>
+        </div>
+
+        <div class="rounded-2xl border border-slate-800 bg-slate-900/70 p-5">
+          <i data-lucide="bar-chart-3" class="h-5 w-5 text-brand-500"></i>
+          <h3 class="mt-3 text-base font-bold text-white">Variance reporting</h3>
+          <p class="mt-1.5 text-sm text-slate-300">Fast side-by-side breakdown of POS balances vs floor totals.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- WhatsApp Booking Form -->
+  <section id="quote" class="border-t border-slate-800/80 bg-slate-900/40 py-20">
+    <div class="mx-auto max-w-3xl px-4 sm:px-6">
+      <div class="rounded-2xl border border-slate-800 bg-slate-950 p-6 sm:p-8">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h2 class="text-2xl font-bold tracking-tight text-white sm:text-3xl">Book a Stockwise count</h2>
+            <p class="mt-2 text-sm text-slate-300">
+              Fill in your store details below and send your booking request directly to one of our Stockwise agents on WhatsApp.
+            </p>
+          </div>
+          <span class="inline-flex items-center gap-1.5 rounded-full border border-brand-500/30 bg-brand-500/10 px-3 py-1 text-xs font-semibold text-brand-100">
+            <i data-lucide="message-circle" class="h-3.5 w-3.5 text-brand-500"></i>
+            Instant WhatsApp Booking
+          </span>
+        </div>
+
+        <form @submit.prevent="submitToWhatsApp" class="mt-6 space-y-5">
+          <!-- Row 1: Business Name & Store Type -->
+          <div class="grid gap-5 sm:grid-cols-2">
+            <div>
+              <label for="business" class="block text-xs font-semibold uppercase tracking-wider text-slate-300">
+                Business / Store Name *
+              </label>
+              <input id="business"
+                     type="text"
+                     required
+                     x-model.trim="form.business"
+                     placeholder="e.g. Good Fellas Liquor / Corner Mart"
+                     class="mt-2 w-full rounded-lg border border-slate-700 bg-slate-900 px-3.5 py-2.5 text-sm text-white placeholder-slate-500 focus:border-brand-500 focus:outline-none" />
+            </div>
+
+            <div>
+              <label for="storeType" class="block text-xs font-semibold uppercase tracking-wider text-slate-300">
+                Store Type *
+              </label>
+              <select id="storeType"
+                      required
+                      x-model="form.storeType"
+                      class="mt-2 w-full rounded-lg border border-slate-700 bg-slate-900 px-3.5 py-2.5 text-sm text-white focus:border-brand-500 focus:outline-none">
+                <option value="Liquor Store / Distributor">Liquor Store / Distributor</option>
+                <option value="Supermarket / Mini-Mart">Supermarket / Mini-Mart</option>
+                <option value="Cash & Carry / Wholesaler">Cash &amp; Carry / Wholesaler</option>
+                <option value="Hardware / Building Supplies">Hardware / Building Supplies</option>
+                <option value="Hair, Beauty & Cosmetics">Hair, Beauty &amp; Cosmetics</option>
+                <option value="Pharmacy / Health">Pharmacy / Health</option>
+                <option value="Auto Spares / Parts">Auto Spares / Parts</option>
+                <option value="Clothing / Schoolwear">Clothing / Schoolwear</option>
+                <option value="Other Retail Store">Other Retail Store</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Row 2: Contact Person & Phone/Email -->
+          <div class="grid gap-5 sm:grid-cols-2">
+            <div>
+              <label for="contactPerson" class="block text-xs font-semibold uppercase tracking-wider text-slate-300">
+                Your Name &amp; Role *
+              </label>
+              <input id="contactPerson"
+                     type="text"
+                     required
+                     x-model.trim="form.contactPerson"
+                     placeholder="e.g. Thabo — Store Manager"
+                     class="mt-2 w-full rounded-lg border border-slate-700 bg-slate-900 px-3.5 py-2.5 text-sm text-white placeholder-slate-500 focus:border-brand-500 focus:outline-none" />
+            </div>
+
+            <div>
+              <label for="contact" class="block text-xs font-semibold uppercase tracking-wider text-slate-300">
+                Phone / WhatsApp or Email *
+              </label>
+              <input id="contact"
+                     type="text"
+                     required
+                     x-model.trim="form.contact"
+                     placeholder="e.g. 082 123 4567 or you@store.co.za"
+                     class="mt-2 w-full rounded-lg border border-slate-700 bg-slate-900 px-3.5 py-2.5 text-sm text-white placeholder-slate-500 focus:border-brand-500 focus:outline-none" />
+            </div>
+          </div>
+
+          <!-- Row 3: Location & Number of Branches -->
+          <div class="grid gap-5 sm:grid-cols-2">
+            <div>
+              <label for="location" class="block text-xs font-semibold uppercase tracking-wider text-slate-300">
+                Store Area / Suburb *
+              </label>
+              <input id="location"
+                     type="text"
+                     required
+                     x-model.trim="form.location"
+                     placeholder="e.g. Lenasia South / Glenanda / Alberton"
+                     class="mt-2 w-full rounded-lg border border-slate-700 bg-slate-900 px-3.5 py-2.5 text-sm text-white placeholder-slate-500 focus:border-brand-500 focus:outline-none" />
+            </div>
+
+            <div>
+              <label for="branches" class="block text-xs font-semibold uppercase tracking-wider text-slate-300">
+                                Number of Branches
+              </label>
+              <input id="branches"
+                     type="number"
+                     min="1"
+                     x-model="form.branches"
+                     placeholder="1"
+                     class="mt-2 w-full rounded-lg border border-slate-700 bg-slate-900 px-3.5 py-2.5 text-sm text-white placeholder-slate-500 focus:border-brand-500 focus:outline-none" />
+            </div>
+          </div>
+
+          <!-- Row 4: Count Service & Estimated Products -->
+          <div class="grid gap-5 sm:grid-cols-2">
+            <div>
+              <label for="service" class="block text-xs font-semibold uppercase tracking-wider text-slate-300">
+                Count Service *
+              </label>
+              <select id="service"
+                      x-model="selectedService"
+                      class="mt-2 w-full rounded-lg border border-slate-700 bg-slate-900 px-3.5 py-2.5 text-sm text-white focus:border-brand-500 focus:outline-none">
+                <option value="event">Once-off intensive count</option>
+                <option value="mixed">Weekly + monthly (Mixed-intensity)</option>
+                <option value="regular">Regular scheduled counts (e.g. every Friday)</option>
+              </select>
+            </div>
+
+            <div>
+              <label for="skus" class="block text-xs font-semibold uppercase tracking-wider text-slate-300">
+                Approx. Number of Products (SKUs)
+              </label>
+              <input id="skus"
+                     type="number"
+                     min="1"
+                     x-model="form.skus"
+                     placeholder="e.g. 1200"
+                     class="mt-2 w-full rounded-lg border border-slate-700 bg-slate-900 px-3.5 py-2.5 text-sm text-white placeholder-slate-500 focus:border-brand-500 focus:outline-none" />
+            </div>
+          </div>
+
+          <!-- Row 5: POS System & Preferred Date -->
+          <div class="grid gap-5 sm:grid-cols-2">
+            <div>
+              <label for="posSystem" class="block text-xs font-semibold uppercase tracking-wider text-slate-300">
+                Current POS / Till System (if any)
+              </label>
+              <input id="posSystem"
+                     type="text"
+                     x-model.trim="form.posSystem"
+                     placeholder="e.g. Arch Retail, IQ Retail, GAAP, None"
+                     class="mt-2 w-full rounded-lg border border-slate-700 bg-slate-900 px-3.5 py-2.5 text-sm text-white placeholder-slate-500 focus:border-brand-500 focus:outline-none" />
+            </div>
+
+            <div>
+              <label for="preferredDate" class="block text-xs font-semibold uppercase tracking-wider text-slate-300">
+                Preferred Date or Time Window
+              </label>
+              <input id="preferredDate"
+                     type="text"
+                     x-model.trim="form.preferredDate"
+                     placeholder="e.g. Next Tuesday morning / After hours"
+                     class="mt-2 w-full rounded-lg border border-slate-700 bg-slate-900 px-3.5 py-2.5 text-sm text-white placeholder-slate-500 focus:border-brand-500 focus:outline-none" />
+            </div>
+          </div>
+
+          <!-- Checkboxes -->
+          <div class="grid gap-3 pt-1 sm:grid-cols-2">
+            <label class="inline-flex items-center gap-2.5 text-sm text-slate-300">
+              <input type="checkbox" x-model="form.needArrangement" class="h-4 w-4 rounded border-slate-700 bg-slate-900 accent-brand-500" />
+              Pre- &amp; post-count stock arrangement
+            </label>
+
+            <label class="inline-flex items-center gap-2.5 text-sm text-slate-300">
+              <input type="checkbox" x-model="form.needBarcodes" class="h-4 w-4 rounded border-slate-700 bg-slate-900 accent-brand-500" />
+              Barcode labels for unbarcoded items
+            </label>
+
+            <label class="inline-flex items-center gap-2.5 text-sm text-slate-300">
+              <input type="checkbox" x-model="form.needPos" class="h-4 w-4 rounded border-slate-700 bg-slate-900 accent-brand-500" />
+              Include Stockwise POS / audit software
+            </label>
+          </div>
+
+          <!-- Optional Notes -->
+          <div>
+            <label for="notes" class="block text-xs font-semibold uppercase tracking-wider text-slate-300">
+              Extra Notes (Optional)
+            </label>
+            <textarea id="notes"
+                      rows="2"
+                      x-model.trim="form.notes"
+                      placeholder="e.g. Back storeroom has loose boxes that need sorting first."
+                      class="mt-2 w-full rounded-lg border border-slate-700 bg-slate-900 px-3.5 py-2 text-sm text-white placeholder-slate-500 focus:border-brand-500 focus:outline-none"></textarea>
+          </div>
+
+          <!-- Submit Button -->
+          <div class="pt-1">
+            <button type="submit"
+                    class="inline-flex w-full items-center justify-center gap-2 rounded-lg bg-brand-600 px-6 py-3.5 text-sm font-semibold text-white shadow-lg shadow-brand-600/20 transition hover:bg-brand-500 sm:w-auto">
+              <i data-lucide="send" class="h-4 w-4"></i>
+              Send Booking Request to a Stockwise Agent via WhatsApp
+            </button>
+            <p class="mt-2 text-xs text-slate-400">
+              Clicking above opens WhatsApp with your formatted store details ready to send to our team (+27 73 900 0635).
+            </p>
+          </div>
+
+          <!-- Confirmation + Fallback Preview -->
+          <div x-show="submitted"
+               x-cloak
+               class="rounded-xl border border-brand-500/40 bg-brand-500/10 p-4 text-sm text-brand-100">
+            <p class="font-semibold">
+              Your booking message for <span x-text="form.business"></span> is ready to send to one of our Stockwise agents!
+            </p>
+            <p class="mt-1 text-xs text-slate-300">
+              If WhatsApp did not open automatically, click the button below or copy the formatted message:
+            </p>
+            <div class="mt-3 flex flex-wrap gap-2">
+              <a :href="whatsappUrl"
+                 target="_blank"
+                 rel="noopener noreferrer"
+                 class="inline-flex items-center gap-1.5 rounded-lg bg-brand-600 px-3.5 py-2 text-xs font-semibold text-white hover:bg-brand-500">
+                Open WhatsApp Chat
+              </a>
+              <button type="button"
+                      @click="copyMessage()"
+                      class="inline-flex items-center gap-1.5 rounded-lg border border-slate-700 bg-slate-900 px-3.5 py-2 text-xs font-semibold text-slate-200 hover:border-slate-600">
+                <span x-text="copied ? 'Copied!' : 'Copy Formatted Message'"></span>
+              </button>
+            </div>
+            <pre class="mt-3 max-h-48 overflow-y-auto whitespace-pre-wrap rounded-lg border border-slate-800 bg-slate-950/90 p-3 font-mono text-xs text-slate-300" x-text="formattedMessage"></pre>
+          </div>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="border-t border-slate-800/80 py-8 text-center text-xs text-slate-500">
+    <p>
+      Stockwise — Independent Stock Counting &amp; POS Software &nbsp;|&nbsp; WhatsApp / Tel: 073 900 0635
+    </p>
+    <p class="mt-2 text-slate-600">
+      Developed and maintained by
+      <a href="https://haruntech.online"
+         target="_blank"
+         rel="noopener noreferrer"
+         class="font-medium text-slate-400 transition hover:text-brand-500">
+        Harun Tech (haruntech.online)
+      </a>
+    </p>
+  </footer>
+
+  <script>
+    function stockwiseApp() {
+      return {
+        mobileMenu: false,
+        accuracyLevel: 2,
+        selectedService: 'mixed',
+        submitted: false,
+        copied: false,
+        agentPhone: '27739000635',
+        form: {
+          business: '',
+          storeType: 'Liquor Store / Distributor',
+          contactPerson: '',
+          contact: '',
+          location: '',
+          branches: '1',
+          skus: '',
+          posSystem: '',
+          preferredDate: '',
+          needArrangement: true,
+          needBarcodes: true,
+          needPos: false,
+          notes: ''
+        },
+        services: [
+          {
+            id: 'regular',
+            title: 'Regular Counts',
+            shortName: 'Regular',
+            cadence: 'e.g. Every Friday',
+            icon: 'repeat',
+            summary: 'Best when fast-moving shelves need continuous verification every week.',
+            description: 'Scheduled counts on predefined intervals designed around your store layout and team.',
+            features: [
+              'Tailored count schedule (such as weekly Fridays)',
+              'Physical stock arrangement and zone setup',
+              'Barcode creation for unlabelled products',
+              'Custom software built if existing tools do not fit'
+            ]
+          },
+          {
+            id: 'mixed',
+            title: 'Mixed-Intensity Counts',
+            shortName: 'Mixed-Intensity',
+            cadence: 'Weekly + Monthly',
+            icon: 'layers',
+            summary: 'Balances low-disruption weekly checks with a deep full-floor count each month.',
+            description: 'Low-intensity counts on a regular basis paired with an intensive count once a month.',
+            features: [
+              'Low-intensity weekly checks on priority stock',
+              'Full intensive wall-to-wall count once a month',
+              'POS variance tracking between monthly audits',
+              'Ready-to-import CSV and Excel count files'
+            ]
+          },
+          {
+            id: 'event',
+            title: 'Intensive / Event Counts',
+            shortName: 'Event Count',
+            cadence: 'Once-Off Contract',
+            icon: 'clipboard-check',
+            summary: 'Ideal for year-end verification, store handovers, or resetting POS balances.',
+            description: 'A dedicated once-off stock count contract where we audit the floor and hand the data back.',
+            features: [
+              'Single contracted count event with full coverage',
+              'Clean verified dataset returned for POS upload',
+                            'Highlights missing, surplus, and unbarcoded items',
+              'Optional Stockwise POS setup for follow-up analysis'
+            ]
+          }
+        ],
+        get recommendedService() {
+          const map = { 1: 'event', 2: 'mixed', 3: 'regular' };
+          return this.services.find((s) => s.id === map[this.accuracyLevel]);
+        },
+        get selectedServiceLabel() {
+          const found = this.services.find((s) => s.id === this.selectedService);
+          return found ? found.title : '';
+        },
+        get formattedMessage() {
+          const extras = [];
+          if (this.form.needArrangement) extras.push('Pre- & post-count stock arrangement');
+          if (this.form.needBarcodes) extras.push('Barcode creation for unbarcoded items');
+          if (this.form.needPos) extras.push('Stockwise POS / audit software');
+
+          const lines = [
+            'Hi Stockwise team, I would like to book a stock count / request a quote. Here are our store details:',
+            '',
+            '*STOCKWISE — NEW COUNT BOOKING*',
+            `• *Business Name:* ${this.form.business || 'Not specified'}`,
+            `• *Store Type:* ${this.form.storeType || 'Not specified'}`,
+            `• *Contact Person:* ${this.form.contactPerson || 'Not specified'}`,
+            `• *Phone / Email:* ${this.form.contact || 'Not specified'}`,
+            `• *Area / Suburb:* ${this.form.location || 'Not specified'}`,
+            `• *Number of Branches:* ${this.form.branches || '1'}`,
+            `• *Count Service:* ${this.selectedServiceLabel}`,
+            `• *Approx. Products (SKUs):* ${this.form.skus ? this.form.skus : 'Not sure yet'}`,
+            `• *Current POS System:* ${this.form.posSystem || 'Not specified'}`,
+            `• *Preferred Timing:* ${this.form.preferredDate || 'Flexible'}`,
+            `• *Additional Setup:* ${extras.length ? extras.join(', ') : 'Count only'}`
+          ];
+
+          if (this.form.notes) {
+            lines.push(`• *Notes:* ${this.form.notes}`);
+          }
+
+          lines.push('', 'Please share an estimated quote and available slots.');
+          return lines.join('\n');
+        },
+        get whatsappUrl() {
+          return 'https://wa.me/' + this.agentPhone + '?text=' + encodeURIComponent(this.formattedMessage);
+        },
+        chooseService(id) {
+          this.selectedService = id;
+          this.submitted = false;
+          document.getElementById('quote').scrollIntoView({ behavior: 'smooth' });
+        },
+        submitToWhatsApp() {
+          this.submitted = true;
+          this.copied = false;
+          window.open(this.whatsappUrl, '_blank', 'noopener,noreferrer');
+        },
+        copyMessage() {
+          if (navigator.clipboard) {
+            navigator.clipboard.writeText(this.formattedMessage).then(() => {
+              this.copied = true;
+              setTimeout(() => { this.copied = false; }, 2500);
+            });
+          }
+        }
+      };
+    }
+  </script>
+</body>
+</html>
+
+
+
